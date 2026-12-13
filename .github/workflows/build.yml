@@ -12,11 +12,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ekstrak AstraCamera.zip
+      - name: Ekstrak AstraCamera.zip & Fix Syntax
         run: |
           unzip -o AstraCamera.zip
           cp -r AstraCamera/. .
           rm -rf AstraCamera
+          sed -n '325,330p' app/src/main/java/com/astra/camera/ui/screens/gallery/PhotoDetailScreen.kt
+          sed -i '327s/.*/                        Text("Info Detail Foto", color = Color.White)/' app/src/main/java/com/astra/camera/ui/screens/gallery/PhotoDetailScreen.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
